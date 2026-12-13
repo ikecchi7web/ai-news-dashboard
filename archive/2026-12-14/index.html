@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>フォロー中アカウントのダイジェスト（12/14）</title>
+<style>
+:root{--bg:#0f1115;--panel:#171a21;--panel2:#1d212a;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#7aa2ff;--gold:#f5c451;--silver:#c9d1dc;--bronze:#d9925b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:48px 24px 32px}
+header{margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:.12em;color:var(--accent);background:rgba(122,162,255,.1);border:1px solid rgba(122,162,255,.25);padding:3px 10px;border-radius:999px;margin-bottom:14px}
+h1{font-size:30px;font-weight:700;letter-spacing:.01em;line-height:1.4}
+.sub{color:var(--muted);font-size:14px;margin-top:6px}
+.list{display:flex;flex-direction:column;gap:16px;list-style:none}
+.card{display:flex;gap:20px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:22px 24px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:#3c4456;transform:translateY(-2px)}
+.rank{flex:0 0 48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;background:#252a35;color:var(--text);border:1px solid var(--line)}
+.r1 .rank{background:rgba(245,196,81,.14);color:var(--gold);border-color:rgba(245,196,81,.4)}
+.r2 .rank{background:rgba(201,209,220,.12);color:var(--silver);border-color:rgba(201,209,220,.35)}
+.r3 .rank{background:rgba(217,146,91,.14);color:var(--bronze);border-color:rgba(217,146,91,.4)}
+.body{flex:1;min-width:0}
+.card h2{font-size:18px;font-weight:700;line-height:1.5;margin-bottom:6px}
+.card p{color:#c3c9d5;font-size:15px}
+.src{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;color:var(--accent);text-decoration:none;word-break:break-all}
+.src:hover{text-decoration:underline}
+.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center;letter-spacing:.05em}
+@media (max-width:600px){.wrap{padding:32px 16px}h1{font-size:23px}.card{gap:14px;padding:18px}.rank{flex-basis:40px;height:40px;font-size:18px}.card h2{font-size:16px}}
+
+.sec{font-size:19px;margin:8px 0 14px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:28px;font-size:15px}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:center}
+th{color:var(--muted);font-weight:600;font-size:13px;background:var(--panel2)}
+td:first-child,th:first-child{text-align:left}
+td.n{color:var(--gold);font-weight:700}
+.who{font-size:13px;color:var(--accent);font-weight:700;margin:22px 0 8px}
+.post{display:block;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px;color:var(--text);text-decoration:none;transition:border-color .2s}
+.post:hover{border-color:#3c4456}
+.post .meta{font-size:12px;color:var(--muted)}
+.post p{font-size:14px;color:#c3c9d5;margin-top:4px;white-space:pre-line}
+.none{color:var(--muted);font-size:14px;margin-bottom:6px}
+.agent{display:block;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px;color:var(--text);text-decoration:none;transition:border-color .2s}
+.agent:hover{border-color:#3c4456}
+.agent b{color:var(--gold);font-size:14px}
+.agent p{font-size:15px;color:#c3c9d5;margin-top:2px}
+.agent .meta{font-size:12px;color:var(--muted)}
+</style>
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#0f1115">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AIニュース">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../../icon-192.png">
+<meta name="robots" content="noindex,nofollow">
+<style id="pwa-tabs">
+body{padding-top:56px!important}
+#pwa-tabs-bar{position:fixed;top:0;left:0;right:0;z-index:9999;display:flex;gap:6px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top));background:rgba(15,17,21,.96);border-bottom:1px solid #2a2f3a;backdrop-filter:blur(8px)}
+#pwa-tabs-bar a{flex:1;text-align:center;padding:9px 4px;border-radius:10px;font-size:14px;font-weight:600;color:#9aa3b2;text-decoration:none;border:1px solid #2a2f3a;background:#171a21;white-space:nowrap}
+#pwa-tabs-bar a.on{color:#0f1115;background:#7aa2ff;border-color:#7aa2ff}
+#pwa-tabs-bar .s{display:none}@media(max-width:560px){#pwa-tabs-bar .l{display:none}#pwa-tabs-bar .s{display:inline}}
+</style><style id="pwa-arch">
+body{padding-top:92px!important}
+#pwa-tabs-bar{flex-wrap:wrap}
+#pwa-tabs-bar .day{flex-basis:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:#f5c451;padding:2px 2px 0}
+#pwa-tabs-bar .day a{flex:0 0 auto;padding:3px 10px;font-size:13px;color:#7aa2ff;background:transparent;border-color:#7aa2ff}
+</style></head>
+<body><nav id="pwa-tabs-bar"><a href="index.html" class="on" aria-current="page"><span class="l">フォロー中ダイジェスト</span><span class="s">フォロー中</span></a><a href="world.html"><span class="l">世界のAIニュース</span><span class="s">世界のAI</span></a><a href="jp.html"><span class="l">日本語圏の活用法</span><span class="s">日本語圏</span></a><a href="../../archive.html"><span class="l">過去の号</span><span class="s">過去の号</span></a><div class="day"><span>2026年12月14日（月） の号を表示中</span><a href="../../index.html">最新号へ戻る</a></div></nav>
+<div class="wrap">
+<header>
+<span class="eyebrow">FOLLOWING DIGEST</span>
+<h1>フォロー中アカウントのダイジェスト（12/14）</h1>
+<div class="sub">タイムライン1ページ（12/13 0時以降を指定、取得できた範囲は12/13 01:23〜12/14 07:00、日本時間、55件・リポストと返信を除く）から集計</div>
+</header>
+<h2 class="sec">AIエージェントの使い方 5選（フォロー中より）</h2>
+<a class="agent" href="https://x.com/codexneo4/status/2131947467474432129" target="_blank" rel="noopener noreferrer"><b>1. @codexneo4</b> <span class="meta">♥349 · 保存 532</span><p>CodexをGPT-6.3 Astraに切り替えたら、前のモデル向けに継ぎ足した「作業前に全ドキュメントを読んで」のようなAGENTS.md・Skillsの指示を棚卸しし、場所・適用範囲・保持/簡略化/削除の理由とdiffをCodex自身に出させ、承認してから直す、というコピペ用プロンプトを紹介している。</p></a><a class="agent" href="https://x.com/Codestudiopjbk/status/2132044863013330980" target="_blank" rel="noopener noreferrer"><b>2. @Codestudiopjbk</b> <span class="meta">♥132 · 保存 191</span><p>Codex責任者のTibo氏のコツとして、GPT-6.3 Astraには「急ぎで2分」「20分かけていい、丁寧に」と時間を一言添えると仕上げの深さが変わり、試したところ急ぎは52秒で最小限、20分指定は約4分で4つの画面幅の表示確認やテストまで済ませてきたと報告している。</p></a><a class="agent" href="https://x.com/claudecode84/status/2131974092068945946" target="_blank" rel="noopener noreferrer"><b>3. @claudecode84</b> <span class="meta">♥205 · 保存 211</span><p>Claude Codeを使いこなす人は毎回プロンプトを書くのでなく、バズ投稿作成・リサーチ・資料作成・議事録整理・ファクトチェックなどよく使う作業をSkill化してコマンド1つで呼び出しているとして、無料のClaude Skill 26個を画像でまとめている。</p></a><a class="agent" href="https://x.com/ClaudeCode_love/status/2131891095768613143" target="_blank" rel="noopener noreferrer"><b>4. @ClaudeCode_love</b> <span class="meta">♥34 · 保存 53</span><p>スマホだけでClaude Codeに動画を編集させる手順として、GitHubの非公開リポジトリを作り、素材と見本の動画をGoogleドライブで共有し、ClaudeアプリのCodeタブでリポジトリをつないで「見本の雰囲気で編集して」と頼み、書き出す前に場面ごとの絵コンテを見せてもらって直すのがコツだと紹介している（ドライブが読めないときは環境のネットワーク設定を見直す）。</p></a><a class="agent" href="https://x.com/ClaudeCode_aca/status/2132234112781910514" target="_blank" rel="noopener noreferrer"><b>5. @ClaudeCode_aca</b> <span class="meta">♥2 · 保存 5</span><p>Claude Codeのまとめが英語で返ってくる問題に、まずsettings.jsonに公式の「language」設定を日本語にする1行を足し、それでも戻るならhookの japanese-guard を入れて英字の多い答えを日本語に書き直させる方法を紹介している。</p></a>
+<h2 class="sec" style="margin-top:28px">投稿件数（リポスト・返信を除く）</h2>
+<table><tr><th>アカウント</th><th>12/13（前日）</th><th>12/14（今朝8時まで）</th></tr>
+<tr><td>@AI_masaou</td><td class="n">8</td><td>0</td></tr><tr><td>@elonmusk</td><td class="n">5</td><td>5</td></tr><tr><td>@sugawara11</td><td class="n">5</td><td>0</td></tr><tr><td>@ClaudeCode_aca</td><td class="n">4</td><td>1</td></tr><tr><td>@halukik_0520</td><td class="n">4</td><td>0</td></tr><tr><td>@UtahaMio</td><td class="n">3</td><td>1</td></tr><tr><td>@claudecode84</td><td class="n">3</td><td>0</td></tr><tr><td>@codexneo4</td><td class="n">3</td><td>0</td></tr><tr><td>@applechinfo</td><td class="n">3</td><td>0</td></tr><tr><td>@ds_nakajima</td><td class="n">2</td><td>0</td></tr><tr><td>@ClaudeCode_love</td><td class="n">2</td><td>0</td></tr><tr><td>@Codestudiopjbk</td><td class="n">1</td><td>0</td></tr><tr><td>@woda_minato</td><td class="n">1</td><td>0</td></tr><tr><td>@AI_employee_</td><td class="n">1</td><td>0</td></tr><tr><td>@ichiaimarketer</td><td class="n">1</td><td>0</td></tr><tr><td>@nakaji_sub_</td><td class="n">1</td><td>0</td></tr><tr><td>@k_kaori_dododo</td><td class="n">1</td><td>0</td></tr></table>
+<h2 class="sec">各アカウントで反響の大きかった投稿</h2>
+<div class="who">@AI_masaou</div><a class="post" href="https://x.com/AI_masaou/status/2132002631610769803" target="_blank" rel="noopener noreferrer"><span class="meta">12/13 15:40 · ♥329 · RP 33 · 表示 25,418</span><p>ワンショットの雑なプロンプト、5時間放置で これくらいのオープンワールドのゲームできるの面白すぎ https://t.co/TsspYwNQi4</p></a><a class="post" href="https://x.com/AI_masaou/status/2131896836755804416" target="_blank" rel="noopener noreferrer"><span class="meta">12/13 08:39 · ♥73 · RP 3 · 表示 11,430</span><p>なんか、一気に全部まくったなー Claude大好きオヂサンやってたけど流石にCodex追い課金オヂサンなります</p></a>
+<div class="who">@elonmusk</div><a class="post" href="https://x.com/elonmusk/status/2131804590106431526" target="_blank" rel="noopener noreferrer"><span class="meta">12/13 02:33 · ♥120,205 · RP 10,249 · 表示 48,002,016</span><p>Before buying things for your business or home, ask Grok @Bot to research the best products and prices. It will save you thousands of dollar…</p></a><a class="post" href="https://x.com/elonmusk/status/2131818281640001606" target="_blank" rel="noopener noreferrer"><span class="meta">12/13 03:27 · ♥54,031 · RP 6,743 · 表示 3,273,093</span><p>Funny 😂 https://t.co/dFxWR1ecVE</p></a>
+<div class="who">@sugawara11</div><a class="post" href="https://x.com/sugawara11/status/2132061907762966694" target="_blank" rel="noopener noreferrer"><span class="meta">12/13 19:35 · ♥4,932 · RP 1,555 · 表示 120,740</span><p>なんで国税は情報漏洩があったことを一般に公表しないのだろう？ 漏えいは公売電子入札の参加者で合計232件。内訳は227件がメールアドレス、残りは5人分の氏名・住所・生年月日など。 伝えられたのは恐らく報道機関に対してだけで、国税庁のHPにも全く記載されていない。 中途半端な対応が…</p></a><a class="post" href="https://x.com/sugawara11/status/2132058698969395379" target="_blank" rel="noopener noreferrer"><span class="meta">12/13 19:23 · ♥2,626 · RP 859 · 表示 60,192</span><p>一生懸命働いてきた所得が、国に8割以上取られてしまうメカニズム https://t.co/obWiK0kimE</p></a>
+<div class="who">@ClaudeCode_aca</div><a class="post" href="https://x.com/ClaudeCode_aca/status/2131947222304805201" target="_blank" rel="noopener noreferrer"><span class="meta">12/13 12:00 · ♥25 · RP 2 · 表示 2,824</span><p>動画生成AIを使わず、Claude CodeがPythonとBlenderだけで、20秒の3Dアニメを作った例が出ています！！ モデリングも動かし方も、手では作っていません。 https://t.co/7tEwjFk5dr 海外の投稿者によると、Claude Code（Opus …</p></a><a class="post" href="https://x.com/ClaudeCode_aca/status/2131871724509532171" target="_blank" rel="noopener noreferrer"><span class="meta">12/13 07:00 · ♥9 · RP 2 · 表示 787</span><p>AIに文を直させても、まだAIっぽい。推敲のスキルを入れれば変わるのか、迷っている人へ。 推敲用のスキル5つと、スキルなしを、同じ文・同じプロンプトで比べました。 比べたのは、stop-ai-slop-jp・humanizer-ja・stop-slop・humanizer・avo…</p></a>
+<div class="who">@halukik_0520</div><a class="post" href="https://x.com/halukik_0520/status/2131950996914090434" target="_blank" rel="noopener noreferrer"><span class="meta">12/13 12:15 · ♥29 · RP 1 · 表示 3,471</span><p>【保存用】AIの広告を、あとから直せる形で作る手順 ①文字を置く場所と、商品の場所を先に決める ②文字の無い写真を、画像生成で作る ③文字と配置は、GPT-6.3 Astraが書いたコードで載せる ④日付や読点、字間は、見ながら直す 同じ直しで、写真の変化は0でした。 作り方は全…</p></a><a class="post" href="https://x.com/halukik_0520/status/2132084702022631917" target="_blank" rel="noopener noreferrer"><span class="meta">12/13 21:06 · ♥18 · RP 0 · 表示 3,847</span><p>これ思ったより、伸びてしまってるのでもう少ししたら消します。かなりいいこと書いてしまった。 https://t.co/Lkscd6VPO9</p></a>
+<div class="who">@UtahaMio</div><a class="post" href="https://x.com/UtahaMio/status/2131962315717455911" target="_blank" rel="noopener noreferrer"><span class="meta">12/13 13:00 · ♥793 · RP 30 · 表示 131,041</span><p>顔のない貴族たち 奇妙な洋館に隠された恐ろしい秘密とは… 断崖にそびえ立つ巨大な屋敷「シャドーハウス」。そこには、全身が真っ黒で顔を持たない一族と、彼らの世話をする「生き人形」たちが暮らしていた。 生き人形は主人の身の回りの世話をするだけでなく、主人の顔となり、その表情や感情まで…</p></a><a class="post" href="https://x.com/UtahaMio/status/2131879269089374243" target="_blank" rel="noopener noreferrer"><span class="meta">12/13 07:30 · ♥592 · RP 15 · 表示 319,112</span><p>素人集団が前代未聞の強盗計画に挑む 超高級マンションで働く管理スタッフたちは、住人である大富豪が投資詐欺によって多くの人々の財産を奪っていたことを知る。さらに、自分たちの年金まで失われたと分かり、怒りを募らせることに。 そこで彼らは、厳重に警備された大富豪のペントハウスに隠された…</p></a>
+<div class="who">@claudecode84</div><a class="post" href="https://x.com/claudecode84/status/2131974092068945946" target="_blank" rel="noopener noreferrer"><span class="meta">12/13 13:46 · ♥205 · RP 20 · 表示 22,240</span><p>Claude Codeを 本気で使いこなす人は プロンプトより先に 「Skill」を整えます 多くの人は、 毎回ゼロから プロンプトを書いています。 でも、 本当に使いこなしている人は 違います。 よく使う作業は すべてSkill化。 •バズ投稿を作る •リサーチを自動化 •プレ…</p></a><a class="post" href="https://x.com/claudecode84/status/2132041208792809686" target="_blank" rel="noopener noreferrer"><span class="meta">12/13 18:13 · ♥119 · RP 14 · 表示 10,028</span><p>Claude Codeの コマンドが多すぎて覚えられない人は、 この画像を保存しておいてください👇 実は、 すべてのコマンドを 覚える必要はありません。 まずは、 使用頻度の高い機能と 使いどころを押さえるだけで、 Claude Codeの活用レベルは 大きく変わります。 ・C…</p></a>
+<div class="who">@codexneo4</div><a class="post" href="https://x.com/codexneo4/status/2131978923441582301" target="_blank" rel="noopener noreferrer"><span class="meta">12/13 14:06 · ♥517 · RP 54 · 表示 48,408</span><p>OpenAIのデザイン責任者が GPT-6.3 Astraで超リアルな動画を 生成するためのプロンプトを公開‼️ これ、使い方がマジで天才すぎる このプロンプトをGPT-6.3 Astraに 丸ごと貼り付けて 最後にこう指示してみてほしい👇 「このプロンプトをベースに、僕専用の…</p></a><a class="post" href="https://x.com/codexneo4/status/2131947467474432129" target="_blank" rel="noopener noreferrer"><span class="meta">12/13 12:01 · ♥349 · RP 29 · 表示 69,406</span><p>⚠️至急対応⚠️ CodexをGPT-6.3 Astraに切り替え 最初に一度だけ必ず行うべき事がある それが、今まで継ぎ足してきた AGENTS.md とSkillsの棚卸し たとえば前のモデルが大事な仕様を 読み飛ばしたから、 「作業前に必ず全ドキュメントを読んで」 と書き足…</p></a>
+<div class="who">@applechinfo</div><a class="post" href="https://x.com/applechinfo/status/2131950715002311025" target="_blank" rel="noopener noreferrer"><span class="meta">12/13 12:13 · ♥13 · RP 2 · 表示 6,853</span><p>Spigen、アラミド繊維を採用したiPhone Duoケース「Spigen iPhone Duo Air Skin Aramid (MagFit)」を発売。 https://t.co/ypN1IE0TjW</p></a><a class="post" href="https://x.com/applechinfo/status/2131951137817559083" target="_blank" rel="noopener noreferrer"><span class="meta">12/13 12:15 · ♥1 · RP 1 · 表示 1,670</span><p>Aulumu、アラミド繊維を採用した「ADuo ドットアラミド繊維スマホケース for iPhone Duo」を発売。 https://t.co/NgURUjX5ye</p></a>
+<div class="who">@ds_nakajima</div><a class="post" href="https://x.com/ds_nakajima/status/2131982238673969240" target="_blank" rel="noopener noreferrer"><span class="meta">12/13 14:19 · ♥111 · RP 5 · 表示 6,755</span><p>タスクによるけど、できるだけGPT-6.3 Astraで作業するのがおすすめです。現場からは以上です。 https://t.co/KkggboE8fx</p></a><a class="post" href="https://x.com/ds_nakajima/status/2132093778240696426" target="_blank" rel="noopener noreferrer"><span class="meta">12/13 21:42 · ♥64 · RP 3 · 表示 4,231</span><p>え、GPT-6.3 Astraの3倍って永続的なものなの？まじすごいやん。これはまじであるぞ…… https://t.co/ExbdIp78Dt</p></a>
+<div class="who">@ClaudeCode_love</div><a class="post" href="https://x.com/ClaudeCode_love/status/2131891095768613143" target="_blank" rel="noopener noreferrer"><span class="meta">12/13 08:17 · ♥34 · RP 4 · 表示 4,946</span><p>【保存版】 パソコンを使わず、スマホだけでClaude Codeに動画を編集させる手順を、 海外のクリエイターが8分半の動画で全部見せている🫵 https://t.co/vQDTNTSYgW 手順はこの5つ👇 ・Claudeの有料プランに入り、GitHubに非公開のリポジトリ…</p></a><a class="post" href="https://x.com/ClaudeCode_love/status/2131983454019731841" target="_blank" rel="noopener noreferrer"><span class="meta">12/13 14:24 · ♥13 · RP 0 · 表示 4,018</span><p>【もはや事件】 海外のクリエイターが、Claude Codeに1回頼んだだけで17秒の発表動画をまるごと作り直したと話題😳 https://t.co/dSDXpm1j3n しかも作者は、使ったスキル一式を無料で配っている。 元になったのは、作者とは別の会社が「Apple Wat…</p></a>
+<div class="who">@Codestudiopjbk</div><a class="post" href="https://x.com/Codestudiopjbk/status/2132044863013330980" target="_blank" rel="noopener noreferrer"><span class="meta">12/13 18:28 · ♥132 · RP 14 · 表示 20,555</span><p>【中の人が答えを出してしまった】 Codex責任者のTiboさんが、Codex（GPT-6.3 Astra）への頼み方のコツをポロッと明かしてたので共有😳 日本語にするとこう👇 「GPT-6.3 Astraは、時間の指定によく従う。 『急ぎでお願い。2分で欲しい』 『20分か…</p></a>
+<div class="who">@woda_minato</div><a class="post" href="https://x.com/woda_minato/status/2132025992655094014" target="_blank" rel="noopener noreferrer"><span class="meta">12/13 17:13 · ♥13 · RP 0 · 表示 519</span><p>採用募集したらいきなり良い人来て Threads激アツかもしれない 真面目に採用サイト使って何十万も払ってたのアホらしすぎ‥</p></a>
+<div class="who">@AI_employee_</div><a class="post" href="https://x.com/AI_employee_/status/2132016339791573048" target="_blank" rel="noopener noreferrer"><span class="meta">12/13 16:34 · ♥55 · RP 5 · 表示 4,894</span><p>結論から言います。動画に入れる画像は、AIに「描かせる」より「選ばせる」方がいいです。 無料のピクトグラム素材サイトから、場面に合う画像をAIに選んでもらいます。 理由はシンプルで、AIに描かせると、1枚ごとに絵柄が変わりやすいからです。同じ動画の中で、場面ごとに絵柄がばらばらだ…</p></a>
+<div class="who">@ichiaimarketer</div><a class="post" href="https://x.com/ichiaimarketer/status/2132013150333710538" target="_blank" rel="noopener noreferrer"><span class="meta">12/13 16:22 · ♥13 · RP 0 · 表示 1,353</span><p>【保存版】調べたい会社を選んで送ると、AIがその会社の広告から「どのAIの答えに名前が出ているか」まで分解して、まねできる打ち手を出してくる👀 公開したのは、AIエージェントにネットのデータを渡す道具を作っている、海外（サンフランシスコ）の会社（フォロワー11万人）。この「スキ…</p></a>
+<div class="who">@nakaji_sub_</div><a class="post" href="https://x.com/nakaji_sub_/status/2131994624457855358" target="_blank" rel="noopener noreferrer"><span class="meta">12/13 15:08 · ♥5 · RP 0 · 表示 222</span><p>昨日は調子よくて20kmくらい余裕で走れそうだったけど、時間なかったから10km弱で離脱。もっと走りたかった…</p></a>
+<div class="who">@k_kaori_dododo</div><a class="post" href="https://x.com/k_kaori_dododo/status/2131918614311870628" target="_blank" rel="noopener noreferrer"><span class="meta">12/13 10:06 · ♥9 · RP 0 · 表示 595</span><p>とりあえずMidjourney 革命です 使ったAIは ChatGPT、Gemini、Grok、Midjourney です どれがどれだと思いますか？！ https://t.co/kK7sTiGZGx</p></a>
+<footer>毎朝8:08配信 · X Access · 2026-12-14 · <a href="https://ikecchi7web.github.io/ai-news-dashboard/" style="color:var(--accent)" target="_blank" rel="noopener noreferrer">公開ページ</a></footer>
+</div>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('../../sw.js')})}</script></body>
+</html>
