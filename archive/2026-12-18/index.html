@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>フォロー中アカウントのダイジェスト（12/18）</title>
+<style>
+:root{--bg:#0f1115;--panel:#171a21;--panel2:#1d212a;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#7aa2ff;--gold:#f5c451;--silver:#c9d1dc;--bronze:#d9925b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:48px 24px 32px}
+header{margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:.12em;color:var(--accent);background:rgba(122,162,255,.1);border:1px solid rgba(122,162,255,.25);padding:3px 10px;border-radius:999px;margin-bottom:14px}
+h1{font-size:30px;font-weight:700;letter-spacing:.01em;line-height:1.4}
+.sub{color:var(--muted);font-size:14px;margin-top:6px}
+.list{display:flex;flex-direction:column;gap:16px;list-style:none}
+.card{display:flex;gap:20px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:22px 24px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:#3c4456;transform:translateY(-2px)}
+.rank{flex:0 0 48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;background:#252a35;color:var(--text);border:1px solid var(--line)}
+.r1 .rank{background:rgba(245,196,81,.14);color:var(--gold);border-color:rgba(245,196,81,.4)}
+.r2 .rank{background:rgba(201,209,220,.12);color:var(--silver);border-color:rgba(201,209,220,.35)}
+.r3 .rank{background:rgba(217,146,91,.14);color:var(--bronze);border-color:rgba(217,146,91,.4)}
+.body{flex:1;min-width:0}
+.card h2{font-size:18px;font-weight:700;line-height:1.5;margin-bottom:6px}
+.card p{color:#c3c9d5;font-size:15px}
+.src{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;color:var(--accent);text-decoration:none;word-break:break-all}
+.src:hover{text-decoration:underline}
+.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center;letter-spacing:.05em}
+@media (max-width:600px){.wrap{padding:32px 16px}h1{font-size:23px}.card{gap:14px;padding:18px}.rank{flex-basis:40px;height:40px;font-size:18px}.card h2{font-size:16px}}
+
+.sec{font-size:19px;margin:8px 0 14px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:28px;font-size:15px}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:center}
+th{color:var(--muted);font-weight:600;font-size:13px;background:var(--panel2)}
+td:first-child,th:first-child{text-align:left}
+td.n{color:var(--gold);font-weight:700}
+.who{font-size:13px;color:var(--accent);font-weight:700;margin:22px 0 8px}
+.post{display:block;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px;color:var(--text);text-decoration:none;transition:border-color .2s}
+.post:hover{border-color:#3c4456}
+.post .meta{font-size:12px;color:var(--muted)}
+.post p{font-size:14px;color:#c3c9d5;margin-top:4px;white-space:pre-line}
+.none{color:var(--muted);font-size:14px;margin-bottom:6px}
+.agent{display:block;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px;color:var(--text);text-decoration:none;transition:border-color .2s}
+.agent:hover{border-color:#3c4456}
+.agent b{color:var(--gold);font-size:14px}
+.agent p{font-size:15px;color:#c3c9d5;margin-top:2px}
+.agent .meta{font-size:12px;color:var(--muted)}
+</style>
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#0f1115">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AIニュース">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../../icon-192.png">
+<meta name="robots" content="noindex,nofollow">
+<style id="pwa-tabs">
+body{padding-top:56px!important}
+#pwa-tabs-bar{position:fixed;top:0;left:0;right:0;z-index:9999;display:flex;gap:6px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top));background:rgba(15,17,21,.96);border-bottom:1px solid #2a2f3a;backdrop-filter:blur(8px)}
+#pwa-tabs-bar a{flex:1;text-align:center;padding:9px 4px;border-radius:10px;font-size:14px;font-weight:600;color:#9aa3b2;text-decoration:none;border:1px solid #2a2f3a;background:#171a21;white-space:nowrap}
+#pwa-tabs-bar a.on{color:#0f1115;background:#7aa2ff;border-color:#7aa2ff}
+#pwa-tabs-bar .s{display:none}@media(max-width:560px){#pwa-tabs-bar .l{display:none}#pwa-tabs-bar .s{display:inline}}
+</style><style id="pwa-arch">
+body{padding-top:92px!important}
+#pwa-tabs-bar{flex-wrap:wrap}
+#pwa-tabs-bar .day{flex-basis:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:#f5c451;padding:2px 2px 0}
+#pwa-tabs-bar .day a{flex:0 0 auto;padding:3px 10px;font-size:13px;color:#7aa2ff;background:transparent;border-color:#7aa2ff}
+</style></head>
+<body><nav id="pwa-tabs-bar"><a href="index.html" class="on" aria-current="page"><span class="l">フォロー中ダイジェスト</span><span class="s">フォロー中</span></a><a href="world.html"><span class="l">世界のAIニュース</span><span class="s">世界のAI</span></a><a href="jp.html"><span class="l">日本語圏の活用法</span><span class="s">日本語圏</span></a><a href="../../archive.html"><span class="l">過去の号</span><span class="s">過去の号</span></a><div class="day"><span>2026年12月18日（金） の号を表示中</span><a href="../../index.html">最新号へ戻る</a></div></nav>
+<div class="wrap">
+<header>
+<span class="eyebrow">FOLLOWING DIGEST</span>
+<h1>フォロー中アカウントのダイジェスト（12/18）</h1>
+<div class="sub">タイムライン1ページ（12/17 0時以降を指定、取得できた範囲は12/17 00:46〜12/18 08:09、日本時間、72件・リポストと返信を除く）から集計</div>
+</header>
+<h2 class="sec">AIエージェントの使い方 5選（フォロー中より）</h2>
+<a class="agent" href="https://x.com/ClaudeCode_love/status/2133342408792514820" target="_blank" rel="noopener noreferrer"><b>1. @ClaudeCode_love</b> <span class="meta">♥981 · 保存 1,415</span><p>Python 3.10以上とFFmpegがあればClaude Code内で「/plugin marketplace add Leonxlnx/cinetic」「/plugin install cinetic@cinetic」の2行を入れるだけで使える無料動画制作スキル「Cinetic v3」を紹介し、構成・アニメーション・音楽合わせ・書き出し点検まで任せつつ色や動きをコードで1語から直せる運用を解説している。</p></a><a class="agent" href="https://x.com/codexneo4/status/2133398276301008996" target="_blank" rel="noopener noreferrer"><b>2. @codexneo4</b> <span class="meta">♥252 · 保存 338</span><p>ChatGPTのWeb版「設定 → パーソナライズ」からDotのカスタム指示を書き換え、Dotを受付役・サブエージェントの実行役に「GPT-6.3 Astra（推論モード：persistent）」を指定するコピペ用プロンプトを紹介し、APIキーやプラグインなしで作業を振り分ける手順をまとめている。</p></a><a class="agent" href="https://x.com/claudecode84/status/2133488118485639208" target="_blank" rel="noopener noreferrer"><b>3. @claudecode84</b> <span class="meta">♥174 · 保存 205</span><p>モデルの使い分けからプロンプトの基本構成・指示例、MCPとコネクタの仕組み、Claude Codeの活用法、SkillsとHooksの違いまで、Claudeを使いこなすための知識を1枚のチートシートにまとめて紹介している。</p></a><a class="agent" href="https://x.com/codexneo4/status/2133458422909800835" target="_blank" rel="noopener noreferrer"><b>4. @codexneo4</b> <span class="meta">♥100 · 保存 145</span><p>ChatGPT Plusの利用枠リセット・統合後にCodexの利用枠が意図せず減るのを防ぐため、「設定 → 一般（General）→ Higher Intelligence（高度な知能）」をオフにしておく設定手順を紹介している。</p></a><a class="agent" href="https://x.com/ClaudeCode_aca/status/2133472264192704746" target="_blank" rel="noopener noreferrer"><b>5. @ClaudeCode_aca</b> <span class="meta">♥36 · 保存 23</span><p>Claude Codeに資料を作らせたとき文字だらけになるのを防ぐため、「文章量を抑えて図解を多めにする」「中身に合った図を毎回ゼロから作る」「3〜5個にグルーピング」「補足はツールチップやトグルに逃がす」の4文を足し、毎回使うならスキルにまとめておくコツを紹介している。</p></a>
+<h2 class="sec" style="margin-top:28px">投稿件数（リポスト・返信を除く）</h2>
+<table><tr><th>アカウント</th><th>12/17（前日）</th><th>12/18（今朝8時まで）</th></tr>
+<tr><td>@elonmusk</td><td class="n">15</td><td>2</td></tr><tr><td>@k_kaori_dododo</td><td class="n">7</td><td>0</td></tr><tr><td>@videoai_otaku</td><td class="n">7</td><td>0</td></tr><tr><td>@applechinfo</td><td class="n">6</td><td>0</td></tr><tr><td>@ClaudeCode_aca</td><td class="n">5</td><td>1</td></tr><tr><td>@sugawara11</td><td class="n">5</td><td>0</td></tr><tr><td>@ds_nakajima</td><td class="n">4</td><td>1</td></tr><tr><td>@UtahaMio</td><td class="n">3</td><td>1</td></tr><tr><td>@codexneo4</td><td class="n">3</td><td>0</td></tr><tr><td>@ClaudeCode_love</td><td class="n">2</td><td>1</td></tr><tr><td>@AI_masaou</td><td class="n">2</td><td>1</td></tr><tr><td>@claudecode84</td><td class="n">2</td><td>1</td></tr><tr><td>@Codestudiopjbk</td><td class="n">2</td><td>0</td></tr><tr><td>@AI_employee_</td><td class="n">1</td><td>0</td></tr>
+</table>
+<h2 class="sec" style="margin-top:28px">各アカウントで反響の大きかった投稿</h2>
+<div class="who">@elonmusk</div><a class="post" href="https://x.com/elonmusk/status/2133467204968669661" target="_blank" rel="noopener noreferrer"><span class="meta">12/17 16:39 · ♥65,409 · RP 0 · 表示 4,293,512</span><p>https://t.co/4R5w2el9vl</p></a><a class="post" href="https://x.com/elonmusk/status/2133234026949595541" target="_blank" rel="noopener noreferrer"><span class="meta">12/17 01:13 · ♥57,655 · RP 0 · 表示 5,751,166</span><p>I first met Charlie Munger around 2009, when he invited me to lunch at in LA with two other CEOs. At the time, I really admired Charlie. He …</p></a>
+<div class="who">@k_kaori_dododo</div><a class="post" href="https://x.com/k_kaori_dododo/status/2133378362454520010" target="_blank" rel="noopener noreferrer"><span class="meta">12/17 10:46 · ♥13 · RP 0 · 表示 728</span><p>MUSEの動画生成がちょいと進化しててわろたWWW でも流石にMidjourneyの作画保持はむずいか Sunoで作成した新曲に合わせて作りまひた https://t.co/0MJ2yYwxab</p></a><a class="post" href="https://x.com/k_kaori_dododo/status/2133485711181684844" target="_blank" rel="noopener noreferrer"><span class="meta">12/17 17:53 · ♥10 · RP 0 · 表示 639</span><p>のあたためてたガールズバンドがデビューできそう泣 ありがとおおおおおお MAGI-2！！！！！ コスパ最強かよ てか、演奏指示むずW 頑張ってクォリティあげる🔥 メンバーの名前は↓ https://t.co/63mmEW6MxJ</p></a>
+<div class="who">@videoai_otaku</div><a class="post" href="https://x.com/videoai_otaku/status/2133399302294888919" target="_blank" rel="noopener noreferrer"><span class="meta">12/17 12:10 · ♥87 · RP 0 · 表示 5,672</span><p>これが欲しかった AIで人物の動画や画像を作るときに「自然に動かして」でうまくいかないなら、ポーズと動きの名前で頼むのがコツ。 ・立っているだけで動きがない → 「ゆっくりカメラの方へ振り向いて」 ・見ている人との距離が遠い → 「walking toward cameraでこち…</p></a><a class="post" href="https://x.com/videoai_otaku/status/2133494940579790938" target="_blank" rel="noopener noreferrer"><span class="meta">12/17 18:30 · ♥66 · RP 0 · 表示 5,609</span><p>これが欲しかった パーツ分けしたキャラをAIに動かしてもらうときに 「髪を自然に揺らして」で うまくいかないなら動きの名前で頼むのがコツ ・顔と髪が一緒に動いて板みたいに見える → 「髪は遅れて付いてくる動きにして、顔より0.1秒遅らせて」 ・動きが止まると髪もぴたっと止まる →…</p></a>
+<div class="who">@applechinfo</div><a class="post" href="https://x.com/applechinfo/status/2133535989452976264" target="_blank" rel="noopener noreferrer"><span class="meta">12/17 21:13 · ♥12 · RP 0 · 表示 3,341</span><p>Buffalo、2026年12月16日より一部の外付けSSDの価格を改定。256GBや4TBモデルは30~50%値下げ。 https://t.co/HsU5ZRHtg7</p></a><a class="post" href="https://x.com/applechinfo/status/2133433833752309891" target="_blank" rel="noopener noreferrer"><span class="meta">12/17 14:27 · ♥8 · RP 0 · 表示 2,202</span><p>macOS 27.3 Golden Gateで修正されたOpenSSH(CVE-2026-132473)の脆弱性は深刻度がCritical(CVSS 9.8)となっているので注意を。 https://t.co/YAmuc8rK3b</p></a>
+<div class="who">@ClaudeCode_aca</div><a class="post" href="https://x.com/ClaudeCode_aca/status/2133472264192704746" target="_blank" rel="noopener noreferrer"><span class="meta">12/17 17:00 · ♥36 · RP 0 · 表示 3,000</span><p>Claude Codeに資料を頼むと、文字だらけで読みにくい。 そんなときは、頼むときに一文を足します。 足す一文は4つです↓↓ ・文章で書きがち →「文章量を抑えて、図解を多めにする」 ・決まった枠に文字を置くだけ →「決まった部品で済ませず、中身に合った図を毎回ゼロから作る」…</p></a><a class="post" href="https://x.com/ClaudeCode_aca/status/2133517569525182774" target="_blank" rel="noopener noreferrer"><span class="meta">12/17 20:00 · ♥12 · RP 0 · 表示 1,091</span><p>Museで調べた結果を、Claude Codeの作業につなげたい。 でも、自分のパソコンに入られるのは怖くありませんか。 Museは調べてまとめ、知らせる係。 Claude Codeは、自分のパソコンのフォルダでファイルを作る係です。 つなぎ方は3つあります↓↓ ・コピーして貼る…</p></a>
+<div class="who">@sugawara11</div><a class="post" href="https://x.com/sugawara11/status/2133481606593843517" target="_blank" rel="noopener noreferrer"><span class="meta">12/17 17:37 · ♥4,765 · RP 0 · 表示 144,466</span><p>毎年税収が当初予算より上振れしてます。 今年は6.3兆円の上振れです。 ちなみに過去5年の上振れを見ると 2021年 9.6兆円 2022年 5.9兆円 2023年 2.6兆円 2024年 5.6兆円 2025年 6.4兆円 毎年こんなにも当初予算よりも税収が上振れしているのに、…</p></a><a class="post" href="https://x.com/sugawara11/status/2133528635118121004" target="_blank" rel="noopener noreferrer"><span class="meta">12/17 20:44 · ♥434 · RP 0 · 表示 40,387</span><p>お金を増やしたいならどっちかしかない。 まずは自分の事業にフルベットすること。 先に事業をやった方が、投資をするよりも圧倒的にお金が増えます。 中途半端に投資をやると事業も中途半端になって、逆に事業が失敗する可能性が高くなります。 だから事業をやるならフルベットです。 事業をやら…</p></a>
+<div class="who">@ds_nakajima</div><a class="post" href="https://x.com/ds_nakajima/status/2133626126597853438" target="_blank" rel="noopener noreferrer"><span class="meta">12/18 03:11 · ♥169 · RP 0 · 表示 17,414</span><p>Anthropic版Skydive出てきたんだがwww https://t.co/wJGvTcp1dM</p></a><a class="post" href="https://x.com/ds_nakajima/status/2133495558924869811" target="_blank" rel="noopener noreferrer"><span class="meta">12/17 18:32 · ♥55 · RP 0 · 表示 11,206</span><p>明日(18日)大阪でSEOやってる人で集まってご飯食べるんですが、参加したい人いますか？ 直前に体調不良などでキャンセルもあって、2名だけ追加募集(全体で10人くらい)。 そんな真面目な会ではなく知り合い中心に集めてワイワイ喋りたいだけなので、最近そんなSEOやってないけどみたい…</p></a>
+<div class="who">@UtahaMio</div><a class="post" href="https://x.com/UtahaMio/status/2133321269131251872" target="_blank" rel="noopener noreferrer"><span class="meta">12/17 07:00 · ♥5,839 · RP 0 · 表示 941,634</span><p>人間を飼育する方法 食事や睡眠、脱走対策からコミュニケーションの取り方まで、人間をペットとして扱う奇妙な飼育方法。 鳴らしたら飼い主が顔を見せることを覚えさせ、最終的にはベルを使って自分から呼び出せるようになるのが面白い。 人間は寂しさを感じる生き物だから、放っておかずに声をかけ…</p></a><a class="post" href="https://x.com/UtahaMio/status/2133487388286497132" target="_blank" rel="noopener noreferrer"><span class="meta">12/17 18:00 · ♥704 · RP 0 · 表示 219,796</span><p>100年間部屋に閉じ込められた女 母親とともに引っ越してきた少年は、自分の部屋で古い指輪を発見する。何気なく指にはめたところ、それまで誰にも見えなかった少女の姿が突然現れる。 彼女は1920年代に生きていた17歳の少女で、ある指輪にかけられた呪いによって、長い間この世に留まり続け…</p></a>
+<div class="who">@codexneo4</div><a class="post" href="https://x.com/codexneo4/status/2133398276301008996" target="_blank" rel="noopener noreferrer"><span class="meta">12/17 12:06 · ♥252 · RP 0 · 表示 35,679</span><p>ChatGPT Plusで「また利用上限」 これを今日で解決します Dot経由でGPT-6.3 Astraに 仕事を続けられる 👇 やる事はDotのカスタム指示を1つ書き換えるだけでAPIキーも中継サーバーもプラグインもいらん 仕組みはシンプル。 Dotを受付役にして 質問や作…</p></a><a class="post" href="https://x.com/codexneo4/status/2133458422909800835" target="_blank" rel="noopener noreferrer"><span class="meta">12/17 16:05 · ♥100 · RP 0 · 表示 27,762</span><p>これは見逃せない🔥 ChatGPT Plus の利用枠がリセット！ 利用枠もついに統合された。 ウェブ版でもアプリでも GPT6.3Astra が使える！ Codex の利用枠が減るのを防ぐには まず設定を開き、この項目を見て、忘れずオフに！ 設定 → 一般（General）→…</p></a>
+<div class="who">@ClaudeCode_love</div><a class="post" href="https://x.com/ClaudeCode_love/status/2133342408792514820" target="_blank" rel="noopener noreferrer"><span class="meta">12/17 08:24 · ♥981 · RP 0 · 表示 113,473</span><p>いや、マジでClaude Codeが作るモーション動画やばいな。 海外の開発者が、Claude Codeに入れて動画を作らせるスキル「Cinetic v3」を無料で公開。この60秒の発表動画も、Cinetic v3で作ったと本人が書いている。 https://t.co/Nmkmd…</p></a><a class="post" href="https://x.com/ClaudeCode_love/status/2133430244283707485" target="_blank" rel="noopener noreferrer"><span class="meta">12/17 14:13 · ♥11 · RP 0 · 表示 3,012</span><p>Claude Codeに「Your account is on hold」と出たら、 ログインし直しても、この表示は消えません。 止められているのは、ログインではなくアカウントそのものだからです。 AnthropicでClaude Codeを担当するLydia Hallieさんが…</p></a>
+<div class="who">@AI_masaou</div><a class="post" href="https://x.com/AI_masaou/status/2133343058318225766" target="_blank" rel="noopener noreferrer"><span class="meta">12/17 08:26 · ♥13 · RP 0 · 表示 1,318</span><p>ラバさんの作って共有してくれたtenaoshiとの連携のGENGOKA、マジで最高だった これはちゃんと認知負荷に向き合い続けた人じゃないと作れない&amp;amp;流石の本職すぎた仕組みで リスペクト&amp;amp;感動しましたww こういうのガンガンコミュニティでも増えるように僕も引き続き…</p></a><a class="post" href="https://x.com/AI_masaou/status/2133449036267163948" target="_blank" rel="noopener noreferrer"><span class="meta">12/17 15:27 · ♥8 · RP 0 · 表示 1,588</span><p>共有して頂いたのでフィードバックさせて頂く意味で 僕もこのスキルを見させてもらってましたが、Skillのプロセスに本質みを感じました 収束させる方のミクロはモデルの地力である程度どうにかなっても上流はまだまだ どうしようもなかったりしますからね 素敵だ https://t.co/…</p></a>
+<div class="who">@claudecode84</div><a class="post" href="https://x.com/claudecode84/status/2133488118485639208" target="_blank" rel="noopener noreferrer"><span class="meta">12/17 18:03 · ♥174 · RP 0 · 表示 12,757</span><p>Claudeを使っている人は、 この1枚を保存してください。 モデルの使い分けから、 プロンプトの作り方、 Claude Code、MCP、 Skills、Hooksまで。 Claudeを使いこなすために 必要な知識を、 1枚のチートシートに まとめました。 特に便利なのが、 ・…</p></a><a class="post" href="https://x.com/claudecode84/status/2133399138209542534" target="_blank" rel="noopener noreferrer"><span class="meta">12/17 12:09 · ♥65 · RP 0 · 表示 7,807</span><p>🚨 Claudeを使ってるなら、 この「100ステップ」は保存推奨です👇 多くの人はClaudeを、 ・文章を書く ・質問に答えてもらう ・資料を要約する くらいで止めています。 でも、それだけでは Claudeのほんの一部しか 使えてません。 実際には、 ・リサーチ ・デー…</p></a>
+<div class="who">@Codestudiopjbk</div><a class="post" href="https://x.com/Codestudiopjbk/status/2133321538833453078" target="_blank" rel="noopener noreferrer"><span class="meta">12/17 07:01 · ♥27 · RP 0 · 表示 2,884</span><p>Codexのデスクトップアプリで、今日から「承認」を別のAIに任せる設定が標準になった。 しかもこれ、ただ許可ボタンを押す回数が減るだけじゃなくて👇 ・標準の承認設定が「Approve for me」に切り替わった ・承認が必要な操作（対象のもの）は、別のAIレビュアーが「あな…</p></a><a class="post" href="https://x.com/Codestudiopjbk/status/2133490887435124839" target="_blank" rel="noopener noreferrer"><span class="meta">12/17 18:14 · ♥6 · RP 0 · 表示 1,058</span><p>【保存版】 Codexに依頼文を1つ貼るだけで、医療解説みたいな3Dアニメを作る手順が公開されてた😳 海外のDamianoさんがGPT-6.3 Astraで作った17秒の動画と、その作り方がこれ👇 https://t.co/mDURGOXie6 ・BlenderとFFmpeg…</p></a>
+<div class="who">@AI_employee_</div><a class="post" href="https://x.com/AI_employee_/status/2133493845514170677" target="_blank" rel="noopener noreferrer"><span class="meta">12/17 18:25 · ♥77 · RP 0 · 表示 7,509</span><p>結論から言います。 AIにテロップを入れさせるなら、出す時刻は文字起こしの時刻ではなく、声の立ち上がり（声が出始める瞬間）に合わせた方がいいです。 AIを使っていない人も、下の手順❶だけで、自分の動画のテロップが遅れているかどうかを確かめられます。 自分の動画では、テロップが出る…</p></a>
+<footer>毎朝8:08配信 · X Access · 2026-12-18 · <a href="https://ikecchi7web.github.io/ai-news-dashboard/" style="color:var(--accent)" target="_blank" rel="noopener noreferrer">公開ページ</a></footer>
+</div>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('../../sw.js')})}</script></body>
+</html>
