@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>日本語圏のAI活用法 上位5選（12/23）</title>
+<title>日本語圏のAI活用法 上位5選（12/24）</title>
 <style>
 :root{--bg:#0f1115;--panel:#171a21;--panel2:#1d212a;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#7aa2ff;--gold:#f5c451;--silver:#c9d1dc;--bronze:#d9925b}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -214,17 +214,17 @@ body{padding-top:56px!important}
 <div class="wrap">
 <header>
 <span class="eyebrow">JP AI USAGE TOP 5</span>
-<h1>日本語圏のAI活用法 上位5選（12/23）</h1>
-<div class="sub">すぐ試せる使い方・手順・プロンプト・ツールのコツを厳選（Zenn / Qiita / note・12/23朝）</div>
+<h1>日本語圏のAI活用法 上位5選（12/24）</h1>
+<div class="sub">すぐ試せる使い方・手順・プロンプト・ツールのコツを厳選（Zenn / Qiita / note・12/24朝）</div>
 </header>
 <ol class="list">
-<li class="card r1"><div class="rank">1</div><div class="body"><h2>Claude Code の /compact で未決が「決定」に要約される問題と対策——50%でメモ・70%で交代・80%は即交代＋PreCompactフック</h2><p>長い会話の自動要約で「まだ決まっていない事項」が決定済みとして誤要約される事故を防ぐ実践記録です。コンテキスト使用率50%台で「決定事項」と「未決事項（誰がいつ決めるか）」を分けた引き継ぎメモを書き、70%超で新セッションへ交代、80%超は即交代するルールとPreCompactフックを組み合わせ、37回の交代で運用者への聞き直しゼロを達成しています。</p><a class="src" href="https://zenn.dev/maura/articles/fafc80a5a57cfb" target="_blank" rel="noopener noreferrer"><span class="tag">Zenn</span>zenn.dev →</a></div></li>
-<li class="card r2"><div class="rank">2</div><div class="body"><h2>Claude Code・Codex との壁打ちで業務フローを図にし、改善の打ち手を作る「業務改善くん」の構築手順</h2><p>手元のPCに入ったClaude Code（stream-json）とCodex（exec --json）のCLIを共通イベント化して呼び出し、エージェントとの壁打ちから業務フロー図を作成するツールの実装解説です。人間が確認すべき箇所とAIが自律実行できる箇所を図で切り分け、そのままRule・Skill・設計書・Mock.htmlまで自動生成するワークフローを紹介しています。</p><a class="src" href="https://zenn.dev/emuni/articles/workflow-improvement-kun-agent-cli" target="_blank" rel="noopener noreferrer"><span class="tag">Zenn</span>zenn.dev →</a></div></li>
-<li class="card r3"><div class="rank">3</div><div class="body"><h2>Claude Code の /goal コマンドで完了条件を渡し、AIレビュー用プロンプトを一晩で自動改善させた実践記録</h2><p>PRレビューの8割超をAIが承認する現場で、「プロンプトを直しても良くなったか分からない」課題を解決した事例です。過去のPRからAIレビュー精度を測るevalsを用意し、Claude Codeの`/goal`に完了条件を渡して一晩回すことで、人間が寝ている間にプロンプト修正と検証ループを自動で反復させる手順をまとめています。</p><a class="src" href="https://zenn.dev/kauche/articles/2ac71537d8fc3f" target="_blank" rel="noopener noreferrer"><span class="tag">Zenn</span>zenn.dev →</a></div></li>
-<li class="card r4"><div class="rank">4</div><div class="body"><h2>Claude Code・CodexにMCPを10個繋ぐのをやめた話——1エンドポイントでfreee・Notion・スライド生成まで束ねる構成</h2><p>MCPサーバーを増やしすぎるとツール定義だけで毎回コンテキストを圧迫し、APIキーや`.mcp.json`の管理も散らばる問題への処方箋です。外部連携やスライド・グラフ出力ツールを1つのHTTP MCPエンドポイント側へ集約することで、エージェント側のコンテキスト消費と環境構築の手間をまとめて削減する設計を紹介しています。</p><a class="src" href="https://qiita.com/yune_jp/items/945f7acd7c307b936b62" target="_blank" rel="noopener noreferrer"><span class="tag">Qiita</span>qiita.com →</a></div></li>
-<li class="card r5"><div class="rank">5</div><div class="body"><h2>Claude Codeが「400Kトークン」で自動要約する理由——1Mまで伸ばすと読み込みコストが2倍以上になる仕組みをPythonで検証</h2><p>Claude Code 2.1.334以降で自動要約（compaction）の発動点が約96.7万トークンから40万トークンへ引き下げられた背景を、Pythonの試算で分かりやすく解説した記事です。コンテキストを1Mまで伸ばしたまま会話を続けると毎ターンの累積読み込み量が2倍以上に膨らむ仕組みと、`/autocompact 300k`や`1M`による使い分けの目安を紹介しています。</p><a class="src" href="https://note.com/yama1987/n/nfc67c6c1159a" target="_blank" rel="noopener noreferrer"><span class="tag">note</span>note.com →</a></div></li>
+<li class="card r1"><div class="rank">1</div><div class="body"><h2>Claude Codeサブエージェントを「Manager・Dev・QA」の3役に分け、GitHub Issue対応を任せるワークフロー</h2><p>「実装して、テストして、PRを出して」と同じ依頼を毎回打つ手間をなくすため、Claude CodeのサブエージェントをManager（タスク割り振り）・Dev（実装）・QA（検証）の3役に分割してGitHub Issueを回す実践記事です。運用しながら追加したルールや、今も人間が必ず確認するポイント、PoCをマージまで任せるスキル構成を具体的に公開しています。</p><a class="src" href="https://note.com/dirtyhero/n/n6206459f75d8" target="_blank" rel="noopener noreferrer"><span class="tag">note</span>note.com →</a></div></li>
+<li class="card r2"><div class="rank">2</div><div class="body"><h2>Claude Codeで「会話駆動」から「スキル駆動」へ——/planning起点の/dev-pipelineで開発工程を自動化する手順</h2><p>出力のほとんどをAIが担う現場で、毎回チャットで指示を出し続ける「会話駆動」を減らし「スキル駆動開発」へ移行した実践ガイドです。「人の判断が必要な工程」を先に切り出したうえで、ClickUpチケット・Sentry・Slack・設計書を取り込む/planningから一連の開発工程をパイプライン化する/dev-pipelineの設計を紹介しています。</p><a class="src" href="https://qiita.com/mkw-tom/items/b2c422e7b66b2a19904d" target="_blank" rel="noopener noreferrer"><span class="tag">Qiita</span>qiita.com →</a></div></li>
+<li class="card r3"><div class="rank">3</div><div class="body"><h2>Claude Codeの無人修正テストで「直す前に確認して」と指示すると合格ゼロになる罠——GMOペパボの検証「passk」から学ぶ運用ルール</h2><p>GMOペパボのエンジニアが公開した検証ツール「passk」の実験をもとに、無人実行で「変更前に人の返事を待つ」指示を入れると、追加指示なしで5回全勝したSonnetでも5回とも不合格になる挙動を解説しています。夜間や放置実行では確認待ちプロンプトを外し、自律完走できる権限・完了条件を設計すべきという実用的な教訓をまとめています。</p><a class="src" href="https://note.com/hili_ai/n/nb875bd0cfd90" target="_blank" rel="noopener noreferrer"><span class="tag">note</span>note.com →</a></div></li>
+<li class="card r4"><div class="rank">4</div><div class="body"><h2>Claude Codeに「絵を描く手」を足す非公式MCPサーバー——Codexアプリと橋渡しして画像生成の往復をなくす設計</h2><p>Claude Codeはコードや文章に強い一方、ラスター画像を直接生成できず別アプリとの手動往復が発生する課題を、Codexデスクトップアプリと橋渡しする自作MCPサーバー「Claude × Codex MCP」（Apache-2.0）で解決した実装記録です。ヒーロー画像やアプリアイコンの生成からプロジェクト配置までをClaude Codeの会話内で完結させる手順を解説しています。</p><a class="src" href="https://zenn.dev/x0doit/articles/ce206425cf332a" target="_blank" rel="noopener noreferrer"><span class="tag">Zenn</span>zenn.dev →</a></div></li>
+<li class="card r5"><div class="rank">5</div><div class="body"><h2>Claude / Codexから実物Tシャツをデザイン・プレビュー・Stripe決済まで完結させるRemote MCPサーバー（KithTees）の実装メモ</h2><p>ローカルファイル読み込みで終わりがちなMCPを、Claude / Codex / Cursorから実物商品のデザイン・プレビュー・Stripe決済まで安全に実行できる「Agentic Commerce」として本番構築した事例です。ローカルstdioではなく一般ユーザーがクローン不要で接続できるRemote MCPを採用した設計判断と、MIT公開リポジトリの構成を詳しく解説しています。</p><a class="src" href="https://qiita.com/tact_works/items/1b3f71cd093b3db673f9" target="_blank" rel="noopener noreferrer"><span class="tag">Qiita</span>qiita.com →</a></div></li>
 </ol>
-<footer>毎朝8:08配信 · X Access · 2026-12-23 · <a href="https://ikecchi7web.github.io/ai-news-dashboard/" style="color:var(--accent)" target="_blank" rel="noopener noreferrer">公開ページ</a></footer>
+<footer>2026年12月24日 朝 更新（日本時間）</footer>
 </div>
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js')})}</script></body>
 </html>
