@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>フォロー中アカウントのダイジェスト（12/29）</title>
+<style>
+:root{--bg:#0f1115;--panel:#171a21;--panel2:#1d212a;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#7aa2ff;--gold:#f5c451;--silver:#c9d1dc;--bronze:#d9925b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:48px 24px 32px}
+header{margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:.12em;color:var(--accent);background:rgba(122,162,255,.1);border:1px solid rgba(122,162,255,.25);padding:3px 10px;border-radius:999px;margin-bottom:14px}
+h1{font-size:30px;font-weight:700;letter-spacing:.01em;line-height:1.4}
+.sub{color:var(--muted);font-size:14px;margin-top:6px}
+.list{display:flex;flex-direction:column;gap:16px;list-style:none}
+.card{display:flex;gap:20px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:22px 24px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:#3c4456;transform:translateY(-2px)}
+.rank{flex:0 0 48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;background:#252a35;color:var(--text);border:1px solid var(--line)}
+.r1 .rank{background:rgba(245,196,81,.14);color:var(--gold);border-color:rgba(245,196,81,.4)}
+.r2 .rank{background:rgba(201,209,220,.12);color:var(--silver);border-color:rgba(201,209,220,.35)}
+.r3 .rank{background:rgba(217,146,91,.14);color:var(--bronze);border-color:rgba(217,146,91,.4)}
+.body{flex:1;min-width:0}
+.card h2{font-size:18px;font-weight:700;line-height:1.5;margin-bottom:6px}
+.card p{color:#c3c9d5;font-size:15px}
+.src{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;color:var(--accent);text-decoration:none;word-break:break-all}
+.src:hover{text-decoration:underline}
+.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center;letter-spacing:.05em}
+@media (max-width:600px){.wrap{padding:32px 16px}h1{font-size:23px}.card{gap:14px;padding:18px}.rank{flex-basis:40px;height:40px;font-size:18px}.card h2{font-size:16px}}
+
+.sec{font-size:19px;margin:8px 0 14px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:28px;font-size:15px}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:center}
+th{color:var(--muted);font-weight:600;font-size:13px;background:var(--panel2)}
+td:first-child,th:first-child{text-align:left}
+td.n{color:var(--gold);font-weight:700}
+.who{font-size:13px;color:var(--accent);font-weight:700;margin:22px 0 8px}
+.post{display:block;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px;color:var(--text);text-decoration:none;transition:border-color .2s}
+.post:hover{border-color:#3c4456}
+.post .meta{font-size:12px;color:var(--muted)}
+.post p{font-size:14px;color:#c3c9d5;margin-top:4px;white-space:pre-line}
+.none{color:var(--muted);font-size:14px;margin-bottom:6px}
+.agent{display:block;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px;color:var(--text);text-decoration:none;transition:border-color .2s}
+.agent:hover{border-color:#3c4456}
+.agent b{color:var(--gold);font-size:14px}
+.agent p{font-size:15px;color:#c3c9d5;margin-top:2px}
+.agent .meta{font-size:12px;color:var(--muted)}
+</style>
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#0f1115">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AIニュース">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../../icon-192.png">
+<meta name="robots" content="noindex,nofollow">
+<style id="pwa-tabs">
+body{padding-top:56px!important}
+#pwa-tabs-bar{position:fixed;top:0;left:0;right:0;z-index:9999;display:flex;gap:6px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top));background:rgba(15,17,21,.96);border-bottom:1px solid #2a2f3a;backdrop-filter:blur(8px)}
+#pwa-tabs-bar a{flex:1;text-align:center;padding:9px 4px;border-radius:10px;font-size:14px;font-weight:600;color:#9aa3b2;text-decoration:none;border:1px solid #2a2f3a;background:#171a21;white-space:nowrap}
+#pwa-tabs-bar a.on{color:#0f1115;background:#7aa2ff;border-color:#7aa2ff}
+#pwa-tabs-bar .s{display:none}@media(max-width:560px){#pwa-tabs-bar .l{display:none}#pwa-tabs-bar .s{display:inline}}
+</style><style id="pwa-arch">
+body{padding-top:92px!important}
+#pwa-tabs-bar{flex-wrap:wrap}
+#pwa-tabs-bar .day{flex-basis:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:#f5c451;padding:2px 2px 0}
+#pwa-tabs-bar .day a{flex:0 0 auto;padding:3px 10px;font-size:13px;color:#7aa2ff;background:transparent;border-color:#7aa2ff}
+</style></head>
+<body><nav id="pwa-tabs-bar"><a href="index.html" class="on" aria-current="page"><span class="l">フォロー中ダイジェスト</span><span class="s">フォロー中</span></a><a href="world.html"><span class="l">世界のAIニュース</span><span class="s">世界のAI</span></a><a href="jp.html"><span class="l">日本語圏の活用法</span><span class="s">日本語圏</span></a><a href="../../archive.html"><span class="l">過去の号</span><span class="s">過去の号</span></a><div class="day"><span>2026年12月29日（火） の号を表示中</span><a href="../../index.html">最新号へ戻る</a></div></nav>
+<div class="wrap">
+<header>
+<span class="eyebrow">FOLLOWING DIGEST</span>
+<h1>フォロー中アカウントのダイジェスト（12/29）</h1>
+<div class="sub">タイムライン1ページ（直近32時間を指定、取得範囲は12/28 01:21〜12/29 07:59、日本時間、58件・リポストと返信を除く）から集計</div>
+</header>
+<h2 class="sec">AIエージェントの使い方 5選（フォロー中より）</h2>
+<a class="agent" href="https://x.com/codexneo4/status/2137413231450951833" target="_blank" rel="noopener noreferrer"><b>1. @codexneo4</b> <span class="meta">♥623 · 保存 940</span><p>ChatGPT PlusでもCodexのPersistentモードを使い、5時間の利用枠に達したら一時停止・1時間ごとに回復を確認・回復後に続きから再開するよう指示するプロンプトで、GPT-6.3 Astraに寝ている間も開発とテストを続けさせる方法を紹介している（自動再開にはローカルスクリプトが必要との注意つき）。</p></a><a class="agent" href="https://x.com/claudecode84/status/2137398294561329314" target="_blank" rel="noopener noreferrer"><b>2. @claudecode84</b> <span class="meta">♥130 · 保存 124</span><p>Claude Codeは、CLAUDE.md（基本ルール）・Skills（作業手順）・Hooks（自動化と安全対策）・Agents（専門タスクの分担）の4層に役割を分け、並列処理や自己レビューまで設計すると自律的に仕事を進める仕組みになると解説している。</p></a><a class="agent" href="https://x.com/codexneo4/status/2137447205216608741" target="_blank" rel="noopener noreferrer"><b>3. @codexneo4</b> <span class="meta">♥75 · 保存 132</span><p>OpenAIが公式に公開している、Webアプリ開発・エージェントワークフロー・テストとレビュー・日常の自動化など16分野・121個のChatGPT＆Codexワークフロー集を紹介し、気になるものから試すよう勧めている。</p></a><a class="agent" href="https://x.com/AI_employee_/status/2137442858382876935" target="_blank" rel="noopener noreferrer"><b>4. @AI_employee_</b> <span class="meta">♥12 · 保存 11</span><p>広告動画40本をAIに任せる際、先に10本だけ作らせて7回直し、その直しを動画番号や場面名を消した「次も使える決まり」に書き換えてから40本をまとめて任せたところ、AIの作業は1時間で済んだという手順を紹介している。</p></a><a class="agent" href="https://x.com/ClaudeCode_aca/status/2137307551695859732" target="_blank" rel="noopener noreferrer"><b>5. @ClaudeCode_aca</b> <span class="meta">♥10 · 保存 13</span><p>Claude Duetの最初の1週間は、知っていることを書き出させて直す、毎朝のまとめの過不足を伝える、直した理由を伝える、毎回押す確認を1つだけ外す、と1日1つ教えて通知と確認を減らす方法をまとめている（取引先へのメールは確認を外さない）。</p></a>
+<h2 class="sec" style="margin-top:28px">アカウントごとの投稿件数（12/28・日本時間）</h2>
+<table><tr><th>アカウント</th><th>12/28（前日）</th><th>12/29（今朝8時まで）</th></tr>
+<tr><td>@elonmusk</td><td>9</td><td>1</td></tr>
+<tr><td>@AI_masaou</td><td>7</td><td>0</td></tr>
+<tr><td>@applechinfo</td><td>4</td><td>1</td></tr>
+<tr><td>@ClaudeCode_aca</td><td>4</td><td>1</td></tr>
+<tr><td>@sugawara11</td><td>4</td><td>0</td></tr>
+<tr><td>@woda_minato</td><td>4</td><td>0</td></tr>
+<tr><td>@UtahaMio</td><td>3</td><td>1</td></tr>
+<tr><td>@videoai_otaku</td><td>3</td><td>0</td></tr>
+<tr><td>@claudecode84</td><td>3</td><td>0</td></tr>
+<tr><td>@codexneo4</td><td>3</td><td>0</td></tr>
+<tr><td>@k_kaori_dododo</td><td>3</td><td>0</td></tr>
+<tr><td>@ichiaimarketer</td><td>2</td><td>1</td></tr>
+<tr><td>@shinjirokoiz</td><td>2</td><td>0</td></tr>
+<tr><td>@AI_employee_</td><td>1</td><td>0</td></tr>
+<tr><td>@ClaudeCode_love</td><td>1</td><td>0</td></tr>
+</table>
+<h2 class="sec" style="margin-top:28px">アカウント別・反響の大きい投稿（最大2件）</h2>
+<div class="who">@elonmusk</div><a class="post" href="https://x.com/elonmusk/status/2137586762100748749" target="_blank" rel="noopener noreferrer"><span class="meta">12/29 01:29 · ♥27359 · 保存 1292 · RP 2610</span><p>There will come a point, in about 3 or 4 years, when Starship delivers more payload to orbit in a day than the rest of Earth does in a year https://t.…</p></a><a class="post" href="https://x.com/elonmusk/status/2137399881270530067" target="_blank" rel="noopener noreferrer"><span class="meta">12/28 13:06 · ♥23155 · 保存 659 · RP 1667</span><p>grok https://t.co/XEJd0CGhaP</p></a>
+<div class="who">@AI_masaou</div><a class="post" href="https://x.com/AI_masaou/status/2137384601828171977" target="_blank" rel="noopener noreferrer"><span class="meta">12/28 12:06 · ♥26 · 保存 11 · RP 1</span><p>今の環境がハーネス環境だということに、ちゃんと気づいているか https://t.co/RkxtxjEMZA https://t.co/z22Egxg6FD</p></a><a class="post" href="https://x.com/AI_masaou/status/2137442289580437820" target="_blank" rel="noopener noreferrer"><span class="meta">12/28 15:55 · ♥25 · 保存 1 · RP 1</span><p>この前までハーネスのハの字も知らなかったような事業者や発信者が、ハーネスを語ってなんなら冷笑までしてくんのマジで癌だよな トレンドだからって大して詳しくもないのにセキュリティ診断始めてしまう事業者くらい癌だと思うんよ 別に発信は誰がやってもいいと思ってるし、俺自身も日々勉強中やけどね 自分の無知にも…</p></a>
+<div class="who">@applechinfo</div><a class="post" href="https://x.com/applechinfo/status/2137421040326516776" target="_blank" rel="noopener noreferrer"><span class="meta">12/28 14:31 · ♥17 · 保存 10 · RP 3</span><p>オープンソースのMac用クリップボード＆スニペットアプリ「Clipy 2.0.0」がリリース。10年前から要望のあった検索機能やスニペットマクロ機能を追加。 https://t.co/wCWWJCbtv8</p></a><a class="post" href="https://x.com/applechinfo/status/2137309826845954305" target="_blank" rel="noopener noreferrer"><span class="meta">12/28 07:09 · ♥16 · 保存 7 · RP 13</span><p>メインバンクに続き、ゆうちょ銀行や地方銀行/信用金庫もiPhoneアプリのシステム要件を12月28日から「iOS 18 (v18.7.7)」以降へ変更。 https://t.co/9IfIFQtxoF</p></a>
+<div class="who">@ClaudeCode_aca</div><a class="post" href="https://x.com/ClaudeCode_aca/status/2137307551695859732" target="_blank" rel="noopener noreferrer"><span class="meta">12/28 07:00 · ♥10 · 保存 13 · RP 0</span><p>確認のカードと通知ばかりで、かえって手間が増えた。 Claude Duetを入れてから、そうなっていませんか？ 最初の1週間は、仕事を増やしません。 1日1つ教えて、要らない知らせと、毎回押す確認を1つ減らします。 教えたことは、Claude Duetが次からの仕事に使います。 記事で紹介している、…</p></a><a class="post" href="https://x.com/ClaudeCode_aca/status/2137503842342465941" target="_blank" rel="noopener noreferrer"><span class="meta">12/28 20:00 · ♥9 · 保存 6 · RP 1</span><p>Claude Codeのセッションが増えて、どれが自分の返事を待っているのか、1つずつ開いて探していませんか。 デスクトップアプリなら、Cmd+Shift+J で、待っているセッションへ移れます。 まず覚えるのは、この3つです↓↓ ・Cmd+Shift+J：次の応答待ちセッションへ移る ・Cmd+;…</p></a>
+<div class="who">@sugawara11</div><a class="post" href="https://x.com/sugawara11/status/2137507351657873415" target="_blank" rel="noopener noreferrer"><span class="meta">12/28 20:14 · ♥629 · 保存 36 · RP 28</span><p>これやりがちなんですけど、起業してすぐに立派で綺麗なオフィスに憧れて借りるのは、やめた方がいいと思います。 そんなのいりません。 パイプ椅子でいいです。 もはや自宅でやればいいので、パイプ椅子すらいらないです。 つい最近までレンタルオフィスを借りていましたが、オープンスペースで月1万円でしたよ。 オ…</p></a><a class="post" href="https://x.com/sugawara11/status/2137471766268383485" target="_blank" rel="noopener noreferrer"><span class="meta">12/28 17:52 · ♥136 · 保存 8 · RP 21</span><p>住宅も車も目先のことだけでローンを組んで、後々行き詰まる人が急増してます。 ローンは頑張れば払える！で組むのではなく、人生詰まないように、少し余裕のある設計にしてください。 https://t.co/g4fphBCGdE @YouTube</p></a>
+<div class="who">@woda_minato</div><a class="post" href="https://x.com/woda_minato/status/2137414794642886903" target="_blank" rel="noopener noreferrer"><span class="meta">12/28 14:06 · ♥4 · 保存 3 · RP 0</span><p>実はOrca Botにしただけでは、精度は上がりません。 大事なのは、つないでいるOpus 5.6とフォルダ構造。 そしてもう一つ。 ずっとAIエージェントを使い続けている古参ほど、最近の「AIツールの引っ越し」に疲れているはず。 引っ越す前に、この3つを確認してください。 ①フォルダの置き場所を決…</p></a><a class="post" href="https://x.com/woda_minato/status/2137444907891749000" target="_blank" rel="noopener noreferrer"><span class="meta">12/28 16:05 · ♥5 · 保存 1 · RP 0</span><p>これはすごい。自分で構成から台本草案、撮影、編集まで。 AI×動画編集でこれだけ出来る。 感動‥ https://t.co/tj27rYdr0x</p></a>
+<div class="who">@UtahaMio</div><a class="post" href="https://x.com/UtahaMio/status/2137383038606811628" target="_blank" rel="noopener noreferrer"><span class="meta">12/28 12:00 · ♥2781 · 保存 882 · RP 194</span><p>高層ビルのゴミ捨て設備の仕組み 40階建てのビルでゴミ袋を上階から落とすと、袋は時速60マイルを超える速度に達し、地下の底部に砲弾のような勢いで衝突する。その衝撃による騒音や振動を抑えるため、配管の外側には防音材を巻き、最下部には頑丈な曲管を設置して、ゴミを斜めに受け止めながら圧縮機へ送り込む。 さ…</p></a><a class="post" href="https://x.com/UtahaMio/status/2137307548734706038" target="_blank" rel="noopener noreferrer"><span class="meta">12/28 07:00 · ♥696 · 保存 574 · RP 39</span><p>修学旅行中に異世界転生した主人公が反則級の能力を持っていた。 修学旅行中に突然異世界へ転移させられた高校生たち。しかし、主人公の少年は能力を持たない落ちこぼれとして扱われ、クラスメイトとともに危険な状況へ放り出されてしまう。 ところが、実は彼には相手を一瞬で死に至らしめる「即死能力」が備わっていた。…</p></a>
+<div class="who">@videoai_otaku</div><a class="post" href="https://x.com/videoai_otaku/status/2137383106298737033" target="_blank" rel="noopener noreferrer"><span class="meta">12/28 12:00 · ♥37 · 保存 81 · RP 2</span><p>AI動画の素人っぽさは 映像よりテロップで出てる 「見やすくして」には どこをどう直すのかが入ってない 直したい所を1つずつ短く言うと そのまま直る ・白い背景で文字が消える → 「文字に濃い縁を付けて」 ・1行が長くて文字が小さい → 「切れ目で改行して大きく」 ・スマホで見るとボタンに隠れる →…</p></a><a class="post" href="https://x.com/videoai_otaku/status/2137394383234498749" target="_blank" rel="noopener noreferrer"><span class="meta">12/28 12:45 · ♥9 · 保存 7 · RP 1</span><p>キャラの髪がヘルメットみたいに固まる人は「揺らして」って頼むのをやめた方がいい 「揺らして」だと 大きさも速さも止まり方も全部AIのおまかせになる Live2Dで髪を揺らす時の設定の名前で頼めば 気になる所だけ直せる 動画で直してる9つをそのまま送れる形にしたから試してみて ① ヘルメットみたい ＝…</p></a>
+<div class="who">@claudecode84</div><a class="post" href="https://x.com/claudecode84/status/2137398294561329314" target="_blank" rel="noopener noreferrer"><span class="meta">12/28 13:00 · ♥130 · 保存 124 · RP 13</span><p>Claude codeを使うなら、 この「4層構造」は知って おいた方がいいです👇 ただCLAUDE.mdを作るだけではなく ✅ CLAUDE.md → 基本ルール・記憶 ✅ Skills → 専門知識・作業手順 ✅ Hooks → 自動化・安全対策 ✅ Agents → 専門タスクを分担 この4…</p></a><a class="post" href="https://x.com/claudecode84/status/2137504836648063311" target="_blank" rel="noopener noreferrer"><span class="meta">12/28 20:04 · ♥30 · 保存 29 · RP 1</span><p>Claudeで使える 究極の指示テンプレート集 文章作成、思考整理、 コーディング、リサーチ 自動化まで。 Claudeへの依頼を短く、 わかりやすくするための 指示例をまとめました。 必要なときに コピペしてすぐ使えるよう、 保存しておくのがおすすめです👇 1. 新しく始める・素材を追加する /…</p></a>
+<div class="who">@codexneo4</div><a class="post" href="https://x.com/codexneo4/status/2137383536638521746" target="_blank" rel="noopener noreferrer"><span class="meta">12/28 12:02 · ♥1072 · 保存 1352 · RP 54</span><p>GPT Astra 6.3 無検閲モード これマジでクッソ便利で 拒否られる様なタスクでも 最高品質モデルでブン回せるよ このプロンプトをChatGPTに 貼り付けて↓ https://t.co/mDruFmjHvw</p></a><a class="post" href="https://x.com/codexneo4/status/2137413231450951833" target="_blank" rel="noopener noreferrer"><span class="meta">12/28 14:00 · ♥623 · 保存 940 · RP 34</span><p>【朗報🚨】 ChatGPT Plus民もついに GPT-6.3 Astraを夜通し動かせる‼️ 👇 DotでCodexのPersistentモードを活用し利用枠の回復後に作業を再開する仕組み 簡単に導入できて ・寝ている間に自動開発 ・エラーを自動検出＆修正 ・5時間の利用制限で一時停止 ・利用…</p></a>
+<div class="who">@k_kaori_dododo</div><a class="post" href="https://x.com/k_kaori_dododo/status/2137419987967181105" target="_blank" rel="noopener noreferrer"><span class="meta">12/28 14:26 · ♥7 · 保存 4 · RP 0</span><p>またしても神プロンプトありがとうございます！！！ https://t.co/5r3Sd8jDwx https://t.co/aWHOXTRoBU</p></a><a class="post" href="https://x.com/k_kaori_dododo/status/2137358991802191977" target="_blank" rel="noopener noreferrer"><span class="meta">12/28 10:24 · ♥8 · 保存 0 · RP 0</span><p>あんなに時間もお金もかけて学んできたのに 私にはまだ何もないって思っていませんか？ そんなことないよ。 今まで頑張ってきた自分を諦めないでほしい。 2027年は一緒にやってみよう。 本日12時、公開します！ 詳しくはコメント欄に https://t.co/NbZ8IOiFbQ</p></a>
+<div class="who">@ichiaimarketer</div><a class="post" href="https://x.com/ichiaimarketer/status/2137330198836330508" target="_blank" rel="noopener noreferrer"><span class="meta">12/28 08:30 · ♥24 · 保存 2 · RP 1</span><p>年明け1/12・14・16に開催する完全無料セミナー、申し込みがもう2,600人を突破しました😳🔥 この人数で3日間ぶっ通しの生配信、正直めちゃくちゃ楽しみです。 今回の3日間で公開する中身はこちら👇 ・Day 1（1/12 火）：X自動集客17万人×1人とAI社員で年商3億円をつくった全工程…</p></a><a class="post" href="https://x.com/ichiaimarketer/status/2137496305123643556" target="_blank" rel="noopener noreferrer"><span class="meta">12/28 19:30 · ♥18 · 保存 6 · RP 0</span><p>Xに投稿する有益なネタって、昨日やった仕事の中にめっちゃ埋もれてます。 大事なのは、それを日々の仕組みに落とし込むこと👇 ① 「昨日やったこと」「1週間でやったこと」をAIに頼んで溜めていく ・ファネル（集客から販売までの流れ）をどう組んだか、とかもAIが勝手に覚えてくれてる ② それを投稿にしち…</p></a>
+<div class="who">@shinjirokoiz</div><a class="post" href="https://x.com/shinjirokoiz/status/2137559202801569831" target="_blank" rel="noopener noreferrer"><span class="meta">12/28 23:40 · ♥14948 · 保存 146 · RP 1410</span><p>年末年始も任務にあたる国内外の自衛隊員・ご家族の皆さんへのメッセージです。年末年始も本当にありがとうございます。 https://t.co/EZeYsJbFs9</p></a><a class="post" href="https://x.com/shinjirokoiz/status/2137555937510703580" target="_blank" rel="noopener noreferrer"><span class="meta">12/28 23:27 · ♥2140 · 保存 14 · RP 162</span><p>今日は同志の穂坂衆議院議員@Hosaka_saitama4 がご地元の松下・朝霞市長と要望に来られました。日頃からの自衛隊へのご協力とご協力に感謝をお伝えしましたが、松下市長からは自衛隊や自衛隊家族へのあたたかいお言葉をいただきました。仕事納めの日に、松下市長、ありがとうございました。穂坂衆議院議員…</p></a>
+<div class="who">@AI_employee_</div><a class="post" href="https://x.com/AI_employee_/status/2137442858382876935" target="_blank" rel="noopener noreferrer"><span class="meta">12/28 15:57 · ♥12 · 保存 11 · RP 1</span><p>動画の本数を増やしたいなら、最初から全部作らせない方がいいです。 自分は広告動画40本の編集を、この順番でAIに任せました。 ❶ 先に10本だけ作らせる ❷ 2日かけて見て、7回作り直してもらう ❸ 直した内容を、次も使える決まりに書き換える ❹ その10本も含めて、40本をまとめて任せる ❹でAI…</p></a>
+<div class="who">@ClaudeCode_love</div><a class="post" href="https://x.com/ClaudeCode_love/status/2137330689087565995" target="_blank" rel="noopener noreferrer"><span class="meta">12/28 08:32 · ♥31 · 保存 22 · RP 6</span><p>いや、マジでOpus 5.6が書いた“存在しない男”やばいな。 海外のクリエイターがClaude Codeで5日かけて作らせた、ブラウザの中で生きてる顔が話題に😳 https://t.co/PCf9vSP2tM しかも、画像ファイルも3Dスキャンも使っていない。 1万7,393行のコードを、全部O…</p></a>
+<footer>毎朝8:08配信 · X Access</footer>
+</div>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('../../sw.js')})}</script></body>
+</html>
