@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>フォロー中アカウントのダイジェスト（1/1）</title>
+<style>
+:root{--bg:#0f1115;--panel:#171a21;--panel2:#1d212a;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#7aa2ff;--gold:#f5c451;--silver:#c9d1dc;--bronze:#d9925b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:48px 24px 32px}
+header{margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:.12em;color:var(--accent);background:rgba(122,162,255,.1);border:1px solid rgba(122,162,255,.25);padding:3px 10px;border-radius:999px;margin-bottom:14px}
+h1{font-size:30px;font-weight:700;letter-spacing:.01em;line-height:1.4}
+.sub{color:var(--muted);font-size:14px;margin-top:6px}
+.list{display:flex;flex-direction:column;gap:16px;list-style:none}
+.card{display:flex;gap:20px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:22px 24px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:#3c4456;transform:translateY(-2px)}
+.rank{flex:0 0 48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;background:#252a35;color:var(--text);border:1px solid var(--line)}
+.r1 .rank{background:rgba(245,196,81,.14);color:var(--gold);border-color:rgba(245,196,81,.4)}
+.r2 .rank{background:rgba(201,209,220,.12);color:var(--silver);border-color:rgba(201,209,220,.35)}
+.r3 .rank{background:rgba(217,146,91,.14);color:var(--bronze);border-color:rgba(217,146,91,.4)}
+.body{flex:1;min-width:0}
+.card h2{font-size:18px;font-weight:700;line-height:1.5;margin-bottom:6px}
+.card p{color:#c3c9d5;font-size:15px}
+.src{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;color:var(--accent);text-decoration:none;word-break:break-all}
+.src:hover{text-decoration:underline}
+.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center;letter-spacing:.05em}
+@media (max-width:600px){.wrap{padding:32px 16px}h1{font-size:23px}.card{gap:14px;padding:18px}.rank{flex-basis:40px;height:40px;font-size:18px}.card h2{font-size:16px}}
+
+.sec{font-size:19px;margin:8px 0 14px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:28px;font-size:15px}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:center}
+th{color:var(--muted);font-weight:600;font-size:13px;background:var(--panel2)}
+td:first-child,th:first-child{text-align:left}
+td.n{color:var(--gold);font-weight:700}
+.who{font-size:13px;color:var(--accent);font-weight:700;margin:22px 0 8px}
+.post{display:block;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px;color:var(--text);text-decoration:none;transition:border-color .2s}
+.post:hover{border-color:#3c4456}
+.post .meta{font-size:12px;color:var(--muted)}
+.post p{font-size:14px;color:#c3c9d5;margin-top:4px;white-space:pre-line}
+.none{color:var(--muted);font-size:14px;margin-bottom:6px}
+.agent{display:block;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px;color:var(--text);text-decoration:none;transition:border-color .2s}
+.agent:hover{border-color:#3c4456}
+.agent b{color:var(--gold);font-size:14px}
+.agent p{font-size:15px;color:#c3c9d5;margin-top:2px}
+.agent .meta{font-size:12px;color:var(--muted)}
+</style>
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#0f1115">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AIニュース">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../../icon-192.png">
+<meta name="robots" content="noindex,nofollow">
+<style id="pwa-tabs">
+body{padding-top:56px!important}
+#pwa-tabs-bar{position:fixed;top:0;left:0;right:0;z-index:9999;display:flex;gap:6px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top));background:rgba(15,17,21,.96);border-bottom:1px solid #2a2f3a;backdrop-filter:blur(8px)}
+#pwa-tabs-bar a{flex:1;text-align:center;padding:9px 4px;border-radius:10px;font-size:14px;font-weight:600;color:#9aa3b2;text-decoration:none;border:1px solid #2a2f3a;background:#171a21;white-space:nowrap}
+#pwa-tabs-bar a.on{color:#0f1115;background:#7aa2ff;border-color:#7aa2ff}
+#pwa-tabs-bar .s{display:none}@media(max-width:560px){#pwa-tabs-bar .l{display:none}#pwa-tabs-bar .s{display:inline}}
+</style><style id="pwa-arch">
+body{padding-top:92px!important}
+#pwa-tabs-bar{flex-wrap:wrap}
+#pwa-tabs-bar .day{flex-basis:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:#f5c451;padding:2px 2px 0}
+#pwa-tabs-bar .day a{flex:0 0 auto;padding:3px 10px;font-size:13px;color:#7aa2ff;background:transparent;border-color:#7aa2ff}
+</style></head>
+<body><nav id="pwa-tabs-bar"><a href="index.html" class="on" aria-current="page"><span class="l">フォロー中ダイジェスト</span><span class="s">フォロー中</span></a><a href="world.html"><span class="l">世界のAIニュース</span><span class="s">世界のAI</span></a><a href="jp.html"><span class="l">日本語圏の活用法</span><span class="s">日本語圏</span></a><a href="../../archive.html"><span class="l">過去の号</span><span class="s">過去の号</span></a><div class="day"><span>2027年1月1日（金） の号を表示中</span><a href="../../index.html">最新号へ戻る</a></div></nav>
+<div class="wrap">
+<header>
+<span class="eyebrow">FOLLOWING DIGEST</span>
+<h1>フォロー中アカウントのダイジェスト（1/1）</h1>
+<div class="sub">タイムライン1ページ（12/31 0:00以降を指定、取得範囲は12/31 01:13〜1/1 08:07、日本時間、70件・リポストと返信を除く）から集計</div>
+</header>
+<h2 class="sec">AIエージェントの使い方 5選（フォロー中より）</h2>
+<a class="agent" href="https://x.com/ClaudeCode_love/status/2138502409492246672" target="_blank" rel="noopener noreferrer"><b>1. @ClaudeCode_love</b> <span class="meta">♥85 · 保存 100</span><p>ClaudeとBlenderで実写のような映像を作るなら、まず箱と円柱だけの仮の場面を作らせ、カメラと物の位置・大きさを設計書.mdに表で書かせて自分がOKするまで進ませず、2段目で1つずつ本物の形に変え、絵を描くたびに悪い所を3つ挙げて直させる、という2段階の頼み方を紹介している。</p></a><a class="agent" href="https://x.com/claudecode84/status/2138596541971538274" target="_blank" rel="noopener noreferrer"><b>2. @claudecode84</b> <span class="meta">♥67 · 保存 71</span><p>Claude Codeを使いこなす人は毎回プロンプトを書かず、リサーチ・資料作成・議事録整理・ファクトチェックなどよく使う作業をSkill化してコマンド1つで呼び出しているとして、無料のClaude Skill 26個を画像にまとめている。</p></a><a class="agent" href="https://x.com/claudecode84/status/2138474317310787800" target="_blank" rel="noopener noreferrer"><b>3. @claudecode84</b> <span class="meta">♥52 · 保存 56</span><p>Claudeの使い方を3段階で整理し、Chat（Memory・Projects・Gmail等の接続・Skills保存）→Cowork（Claude for Chromeでの操作、Scheduled Tasksで朝までにレポート）→Code（Claude CodeとGmail MCPでメールの分類・下書きを自動化、cronで寝ている間も作業）へ進めるよう勧めている。</p></a><a class="agent" href="https://x.com/ClaudeCode_aca/status/2138394704882315656" target="_blank" rel="noopener noreferrer"><b>4. @ClaudeCode_aca</b> <span class="meta">♥34 · 保存 28</span><p>Claude Codeで作りたいアプリの最初の一言に迷ったら、まず最初に見たい1画面に絞り、初日・入れ忘れ・次の日・直前の4つの場面を書いて頼み、できたら自分の操作を書いて試させ、直しは1つずつ頼むと紹介している。</p></a><a class="agent" href="https://x.com/ClaudeCode_aca/status/2138591007356686431" target="_blank" rel="noopener noreferrer"><b>5. @ClaudeCode_aca</b> <span class="meta">♥23 · 保存 1</span><p>Claude Codeの/rewindで戻せるのはファイル編集の道具で変えた分だけで、Bashでの変更やサブエージェントが直したファイルは戻らないため、任せる前に「作業を始める前に、今の状態をコミットして」と頼んでおくよう勧めている。</p></a>
+<h2 class="sec" style="margin-top:28px">アカウントごとの投稿件数（12/31・日本時間）</h2>
+<table><tr><th>アカウント</th><th>12/31（前日）</th><th>1/1（今朝8時まで）</th></tr>
+<tr><td>@elonmusk</td><td>16</td><td>11</td></tr>
+<tr><td>@AI_masaou</td><td>9</td><td>1</td></tr>
+<tr><td>@UtahaMio</td><td>4</td><td>1</td></tr>
+<tr><td>@ClaudeCode_aca</td><td>4</td><td>1</td></tr>
+<tr><td>@sugawara11</td><td>4</td><td>0</td></tr>
+<tr><td>@applechinfo</td><td>3</td><td>0</td></tr>
+<tr><td>@codexneo4</td><td>3</td><td>0</td></tr>
+<tr><td>@videoai_otaku</td><td>2</td><td>0</td></tr>
+<tr><td>@claudecode84</td><td>2</td><td>0</td></tr>
+<tr><td>@k_kaori_dododo</td><td>2</td><td>0</td></tr>
+<tr><td>@ClaudeCode_love</td><td>2</td><td>0</td></tr>
+<tr><td>@ichiaimarketer</td><td>1</td><td>0</td></tr>
+<tr><td>@halukik_0520</td><td>1</td><td>0</td></tr>
+<tr><td>@shinjirokoiz</td><td>1</td><td>0</td></tr>
+<tr><td>@ds_nakajima</td><td>0</td><td>1</td></tr>
+<tr><td>@woda_minato</td><td>0</td><td>1</td></tr>
+</table>
+<h2 class="sec" style="margin-top:28px">アカウント別・反響の大きい投稿（最大2件）</h2>
+<div class="who">@elonmusk</div><a class="post" href="https://x.com/elonmusk/status/2138327597641601030" target="_blank" rel="noopener noreferrer"><span class="meta">12/31 02:33 · ♥265477 · 保存 5333</span><p>NY Times is truly the worst piece of shit rag that has ever blighted the face of…</p></a><a class="post" href="https://x.com/elonmusk/status/2138440381725319215" target="_blank" rel="noopener noreferrer"><span class="meta">12/31 10:01 · ♥77441 · 保存 4616</span><p>The new Grok model is now exceeding all publicly released frontier models on som…</p></a>
+<div class="who">@AI_masaou</div><a class="post" href="https://x.com/AI_masaou/status/2138317274998247527" target="_blank" rel="noopener noreferrer"><span class="meta">12/31 01:52 · ♥38 · 保存 42</span><p>悪いことは言わんから LLM-Wikiと記憶体系はこの年末年始しっかり押さえといた方がいいと思うな ここからまた面白くなる予感ビンビンです https://t.…</p></a><a class="post" href="https://x.com/AI_masaou/status/2138603359783543098" target="_blank" rel="noopener noreferrer"><span class="meta">12/31 20:49 · ♥26 · 保存 1</span><p>2026年、あと3時間と少しですね 僕も皆さんも今年も本気でAIと向き合い続けた一年だったと思いますが、来年はもっと激しい一年になりそうですね 引き続き僕も全力…</p></a>
+<div class="who">@UtahaMio</div><a class="post" href="https://x.com/UtahaMio/status/2138394706149073303" target="_blank" rel="noopener noreferrer"><span class="meta">12/31 07:00 · ♥1679 · 保存 408</span><p>滝の裏に秘密基地を作る方法 滝の裏には、長い年月をかけて岩が削られてできたくぼみがあり、そこを秘密基地として利用することができる。 しかし、そのままでは入口から…</p></a><a class="post" href="https://x.com/UtahaMio/status/2138462649864294422" target="_blank" rel="noopener noreferrer"><span class="meta">12/31 11:30 · ♥1073 · 保存 711</span><p>奴◯少女 少女は「どんな時でも人を信じなければならない」という教えを信じて生きていた。しかし、ある日奴◯として売られ、商人の一族から酷い扱いを受けることになる。…</p></a>
+<div class="who">@ClaudeCode_aca</div><a class="post" href="https://x.com/ClaudeCode_aca/status/2138394704882315656" target="_blank" rel="noopener noreferrer"><span class="meta">12/31 07:00 · ♥34 · 保存 28</span><p>作りたいアプリはあるのに、Claude Codeに最初に何と書けばいいのか分からない人へ。 まず、画面を開いて最初に見たい物を1つ決めてください。 1画面まで絞…</p></a><a class="post" href="https://x.com/ClaudeCode_aca/status/2138591007356686431" target="_blank" rel="noopener noreferrer"><span class="meta">12/31 20:00 · ♥23 · 保存 1</span><p>Claude Codeが消したファイルを、/rewindで戻そうとしたのに、戻らない。 /rewindで戻せるのは、Claudeがファイル編集の道具で変えた分だ…</p></a>
+<div class="who">@sugawara11</div><a class="post" href="https://x.com/sugawara11/status/2138579919219335566" target="_blank" rel="noopener noreferrer"><span class="meta">12/31 19:16 · ♥1706 · 保存 131</span><p>人が休んでいる時に仕事する。 ビジネスは綺麗事なしの勝負の世界だから、みんなと同じことをやってたらいつまで経っても突き抜けることはできません。 「年末年始ぐらい…</p></a><a class="post" href="https://x.com/sugawara11/status/2138598038926970995" target="_blank" rel="noopener noreferrer"><span class="meta">12/31 20:28 · ♥293 · 保存 20</span><p>帝国データバンクの調査によると、2026年1月から5月までの経営コンサル業の倒産・休廃業・解散件数は242件で、過去最多ペースで推移していました。 コンサルの話…</p></a>
+<div class="who">@applechinfo</div><a class="post" href="https://x.com/applechinfo/status/2138445929099509773" target="_blank" rel="noopener noreferrer"><span class="meta">12/31 10:23 · ♥7 · 保存 4</span><p>不正アクセスによりWebサイトを停止しているI-O DATAが取扱説明書とソフトウェアダウンロードを再開。 https://t.co/1QOWN3XuDy</p></a><a class="post" href="https://x.com/applechinfo/status/2138566536315183259" target="_blank" rel="noopener noreferrer"><span class="meta">12/31 18:22 · ♥2 · 保存 1</span><p>楽天、2027年のApple初売りで対象商品を購入すると3%+1.5%分の楽天ポイントを還元する楽天リーベイツAppleの初売りキャンペーンの事前エントリーを明…</p></a>
+<div class="who">@codexneo4</div><a class="post" href="https://x.com/codexneo4/status/2138532104069591519" target="_blank" rel="noopener noreferrer"><span class="meta">12/31 16:06 · ♥357 · 保存 388</span><p>これで2027年の上半期は大金を節約出来た https://t.co/DenLmHGNvB https://t.co/hGOgiKxJmo</p></a><a class="post" href="https://x.com/codexneo4/status/2138470952082288693" target="_blank" rel="noopener noreferrer"><span class="meta">12/31 12:03 · ♥246 · 保存 337</span><p>GPT-6.3 Astraが1年間無料になる‼️ https://t.co/jlP0NhCQtX 今すぐ保存しておいて。 年末のお得なキャンペーンだから お見逃…</p></a>
+<div class="who">@videoai_otaku</div><a class="post" href="https://x.com/videoai_otaku/status/2138470263436316957" target="_blank" rel="noopener noreferrer"><span class="meta">12/31 12:00 · ♥100 · 保存 91</span><p>3Dアバターの崩れは 直す場所を用語で言うと一言で伝わる 「もっとかわいくして」では届かない所を 12個の頼み方にした ■ 髪と顔を動かす 1 スプリングボーン…</p></a><a class="post" href="https://x.com/videoai_otaku/status/2138623142021226804" target="_blank" rel="noopener noreferrer"><span class="meta">12/31 22:07 · ♥33 · 保存 31</span><p>プロっぽく見えるアバター動画には1つずつ書き出しの名前がある キャラの動きは良いのに動画にすると安っぽくなる人は、書き出しで損してる 撮り方から音の大きさまでそ…</p></a>
+<div class="who">@claudecode84</div><a class="post" href="https://x.com/claudecode84/status/2138596541971538274" target="_blank" rel="noopener noreferrer"><span class="meta">12/31 20:22 · ♥67 · 保存 71</span><p>Claude Codeを 本気で使いこなす人は プロンプトより先に 「Skill」を整えます 多くの人は、 毎回ゼロから プロンプトを書いています。 でも、 本…</p></a><a class="post" href="https://x.com/claudecode84/status/2138474317310787800" target="_blank" rel="noopener noreferrer"><span class="meta">12/31 12:16 · ♥52 · 保存 56</span><p>Claudeを使う 99%のユーザーは この機能を使いこなせていません 使いこなせている 1%と雲泥の差がついています 彼らは同じClaudeを使って 毎週10…</p></a>
+<div class="who">@k_kaori_dododo</div><a class="post" href="https://x.com/k_kaori_dododo/status/2138545647561355291" target="_blank" rel="noopener noreferrer"><span class="meta">12/31 16:59 · ♥5 · 保存 0</span><p>もし、あなたが2027年の新春広告に起用されたら。 のプロンプトです！ 新年にお使いくださいませ〜 コメント欄にプロンプトあります！ https://t.co/…</p></a><a class="post" href="https://x.com/k_kaori_dododo/status/2138468211406549220" target="_blank" rel="noopener noreferrer"><span class="meta">12/31 11:52 · ♥3 · 保存 0</span><p>MUSEで情弱飼ってる人たち だいぶ忙しいなW</p></a>
+<div class="who">@ClaudeCode_love</div><a class="post" href="https://x.com/ClaudeCode_love/status/2138502409492246672" target="_blank" rel="noopener noreferrer"><span class="meta">12/31 14:08 · ♥85 · 保存 100</span><p>実はClaudeにBlenderで実写みたいな映像を作らせるなら、最初に箱だけで組ませるのが9割！！ 日本のAI映像クリエイター、サイバーTVのRYUTOさんが…</p></a><a class="post" href="https://x.com/ClaudeCode_love/status/2138417097197986204" target="_blank" rel="noopener noreferrer"><span class="meta">12/31 08:29 · ♥43 · 保存 35</span><p>【衝撃】 新しいAIが出るたびに3Dで試している海外の作り手が、2026年1月のOpus 4.5と12月のOpus 5.6を並べた比較がヤバすぎる😳 http…</p></a>
+<div class="who">@ichiaimarketer</div><a class="post" href="https://x.com/ichiaimarketer/status/2138642842168049867" target="_blank" rel="noopener noreferrer"><span class="meta">12/31 23:26 · ♥30 · 保存 5</span><p>去年、絵馬に「AI事業 年商3億円」と書いた。 1年で、本当に叶えた。 今年も関わってくださった方々、受講生の皆さん、1年間本当にありがとうございました！ 始ま…</p></a>
+<div class="who">@halukik_0520</div><a class="post" href="https://x.com/halukik_0520/status/2138601594417799402" target="_blank" rel="noopener noreferrer"><span class="meta">12/31 20:42 · ♥800 · 保存 295</span><p>“あのApple”がこっそりロゴを変更 こだわりが凄すぎたので 【解説動画撮ってみた】 https://t.co/LKnruZdmQo</p></a>
+<div class="who">@shinjirokoiz</div><a class="post" href="https://x.com/shinjirokoiz/status/2138581922825826488" target="_blank" rel="noopener noreferrer"><span class="meta">12/31 19:23 · ♥18262 · 保存 112</span><p>防衛省・自衛隊では、本日、本省に「令和9年1月1日からの大雪等に関する災害対策連絡室」を設置し情報収集態勢を強化しております。また、大雪が予想される地域の部隊で…</p></a>
+<div class="who">@ds_nakajima</div><a class="post" href="https://x.com/ds_nakajima/status/2138749537674244473" target="_blank" rel="noopener noreferrer"><span class="meta">1/1 06:30 · ♥76 · 保存 0</span><p>あけましておめでとうございます！ 2026年はいろいろあったけど、いろんな人と知り合えてトータルとてもいい1年だった。 2027年も間違いなくAI中心に世界は回…</p></a>
+<div class="who">@woda_minato</div><a class="post" href="https://x.com/woda_minato/status/2138676962667409747" target="_blank" rel="noopener noreferrer"><span class="meta">1/1 01:41 · ♥7 · 保存 0</span><p>明けましておめでとうございます🎉 本年もどうぞ宜しくお願いします！</p></a>
+<footer>毎朝8:08配信 · X Access</footer>
+</div>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('../../sw.js')})}</script></body>
+</html>
